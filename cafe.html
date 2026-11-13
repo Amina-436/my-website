@@ -1,0 +1,2383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beans Blossom | The Art of Coffee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===============================
+   GLOBAL STYLING
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #0b0a08;
+    --dark: #12100d;
+    --card: #1a1712;
+    --gold: #c6a15b;
+    --light-gold: #e9d19d;
+    --cream: #f5efe3;
+    --gray: #a9a295;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+body.loading {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+section {
+    padding: 110px 8%;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading .eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 53px);
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 2;
+}
+
+.gold-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.button {
+    display: inline-block;
+    background: var(--gold);
+    color: #100e09;
+    padding: 16px 32px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .4s;
+    border: 1px solid var(--gold);
+}
+
+.button:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px #c6a15b30;
+}
+
+/* ===============================
+   LOADING SCREEN
+================================ */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #090806;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: clamp(35px, 6vw, 65px);
+    letter-spacing: 5px;
+    animation: logoReveal 2s ease infinite alternate;
+}
+
+.loader-subtitle {
+    color: var(--cream);
+    font-size: 9px;
+    letter-spacing: 8px;
+    margin-top: 12px;
+}
+
+.loader-line {
+    width: 220px;
+    height: 2px;
+    background: #383023;
+    margin: 35px auto 15px;
+    overflow: hidden;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    animation: loading 2.5s ease forwards;
+}
+
+.loader-number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+@keyframes loading {
+    to { width: 100%; }
+}
+
+@keyframes logoReveal {
+    from { opacity: .45; letter-spacing: 2px; }
+    to { opacity: 1; letter-spacing: 7px; }
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: #0b0a08eF;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #c6a15b30;
+}
+
+.navbar {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.logo small {
+    display: block;
+    text-align: center;
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    font-size: 8px;
+    letter-spacing: 6px;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #eee5d7;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    padding: 11px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+}
+
+.menu-toggle {
+    display: none;
+    color: var(--gold);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    padding: 150px 9% 80px;
+    position: relative;
+    overflow: hidden;
+    background:
+    linear-gradient(90deg, #090806 15%, #090806e8 45%, #09080670),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1900') center/cover;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #c6a15b12;
+    border-radius: 50%;
+    filter: blur(100px);
+    right: 0;
+    top: 20%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: heroEnter 1.4s ease;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 6px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 1.08;
+    font-weight: 500;
+    margin: 28px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    color: #c2baad;
+    max-width: 440px;
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--gold);
+}
+
+.hero-image {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 460px;
+    height: 550px;
+    object-fit: cover;
+    border: 1px solid #c6a15b75;
+    box-shadow: 20px 20px 70px #000;
+    animation: imageFloat 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.hero-image::after {
+    content: "THE ART OF COFFEE";
+    position: absolute;
+    right: -40px;
+    bottom: 30px;
+    background: var(--gold);
+    color: #100e09;
+    padding: 15px 25px;
+    letter-spacing: 3px;
+    font-size: 9px;
+}
+
+@keyframes imageFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-5deg);
+    }
+    50% {
+        transform: translateY(-17px) rotateY(5deg);
+    }
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===============================
+   MARQUEE
+================================ */
+
+.marquee {
+    background: var(--gold);
+    color: #100e09;
+    padding: 18px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-flex;
+    gap: 65px;
+    animation: moveText 25s linear infinite;
+}
+
+.marquee span {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+@keyframes moveText {
+    to { transform: translateX(-50%); }
+}
+
+/* ===============================
+   ABOUT
+================================ */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.about-gallery {
+    position: relative;
+    padding: 0 30px 35px 0;
+}
+
+.about-main {
+    width: 85%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.about-small {
+    position: absolute;
+    width: 48%;
+    height: 230px;
+    object-fit: cover;
+    right: 0;
+    bottom: 0;
+    border: 8px solid var(--black);
+}
+
+.about-content .eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.about-content p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+.about-stats {
+    display: flex;
+    gap: 45px;
+    margin: 35px 0;
+}
+
+.stat h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+}
+
+.stat p {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* ===============================
+   SIGNATURE COLLECTION
+================================ */
+
+.signature {
+    background: var(--dark);
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.signature-card {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+    border: 1px solid #c6a15b40;
+    transform-style: preserve-3d;
+    transition: .5s;
+}
+
+.signature-card:hover {
+    transform: translateY(-12px) rotateY(3deg);
+    box-shadow: 0 25px 50px #0008;
+}
+
+.signature-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s;
+}
+
+.signature-card:hover img {
+    transform: scale(1.1);
+}
+
+.signature-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    background: linear-gradient(transparent 20%, #080705eF);
+}
+
+.signature-overlay span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.signature-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.signature-overlay p {
+    color: #ddd3c2;
+    font-size: 11px;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+/* ===============================
+   MENU
+================================ */
+
+.menu-section {
+    background: #0e0c09;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.menu-item {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid #c6a15b30;
+    transition: .4s;
+}
+
+.menu-item:hover {
+    border-color: var(--gold);
+    transform: translateX(7px);
+    background: #211c13;
+}
+
+.menu-item img {
+    width: 125px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.menu-details {
+    flex: 1;
+}
+
+.menu-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.menu-details p {
+    color: var(--gray);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.menu-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 13px;
+}
+
+.menu-bottom strong {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.menu-bottom small {
+    color: #8f887b;
+    font-size: 9px;
+}
+
+/* ===============================
+   FULL WIDTH PROMOTION
+================================ */
+
+.promotion {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    linear-gradient(#080705b8, #080705d9),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800') center/cover fixed;
+}
+
+.promotion-content {
+    max-width: 700px;
+}
+
+.promotion-content span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 6px;
+}
+
+.promotion-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 500;
+    margin: 25px 0;
+}
+
+.promotion-content p {
+    color: #d3c8b5;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   CHEF SELECTION
+================================ */
+
+.chef-section {
+    background: var(--dark);
+}
+
+.chef-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.chef-card {
+    background: #0f0d09;
+    border: 1px solid #c6a15b35;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.chef-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--gold);
+}
+
+.chef-card img {
+    height: 240px;
+    width: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.chef-card:hover img {
+    transform: scale(1.08);
+}
+
+.chef-info {
+    padding: 20px;
+}
+
+.chef-info span {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.chef-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.chef-info p {
+    color: var(--gray);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* ===============================
+   WHY US
+================================ */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    padding: 40px 22px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #c6a15b35;
+    transition: .5s;
+}
+
+.why-card:hover {
+    transform: translateY(-12px);
+    background: #282116;
+    border-color: var(--gold);
+}
+
+.why-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 20px 0 12px;
+}
+
+.why-card p {
+    color: var(--gray);
+    font-size: 10px;
+    line-height: 2;
+}
+
+/* ===============================
+   EXPERIENCE
+================================ */
+
+.experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background: var(--dark);
+}
+
+.experience img {
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+}
+
+.experience-content span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.experience-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 500;
+    margin: 25px 0;
+}
+
+.experience-content p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 25px;
+}
+
+/* ===============================
+   GALLERY
+================================ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 230px;
+    gap: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.gallery-item:nth-child(5) {
+    grid-column: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.13);
+    filter: brightness(.65);
+}
+
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #c6a15b;
+    opacity: 0;
+    transition: .4s;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* ===============================
+   REVIEWS
+================================ */
+
+.reviews {
+    background: var(--dark);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review-card {
+    background: #100e0a;
+    padding: 35px;
+    border: 1px solid #c6a15b40;
+    transition: .4s;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.review-stars {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.review-card p {
+    color: #bdb4a6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.review-card h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+/* ===============================
+   RESERVATION
+================================ */
+
+.reservation {
+    background:
+    linear-gradient(#090806e8, #090806e8),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800') center/cover;
+}
+
+.reservation-box {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+    background: #17130eee;
+    border: 1px solid var(--gold);
+    padding: 60px 40px;
+}
+
+.reservation-box span {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+.reservation-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.reservation-box p {
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+.reservation-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.reservation-form input,
+.reservation-form select {
+    padding: 16px;
+    background: #0b0a08;
+    color: white;
+    border: 1px solid #c6a15b60;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+.reservation-form button {
+    grid-column: span 2;
+    cursor: pointer;
+}
+
+/* ===============================
+   CONTACT
+================================ */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-card {
+    text-align: center;
+    background: var(--card);
+    padding: 40px 20px;
+    border: 1px solid #c6a15b35;
+    transition: .4s;
+}
+
+.contact-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px);
+}
+
+.contact-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 15px 0;
+}
+
+.contact-card p {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+/* ===============================
+   NEWSLETTER
+================================ */
+
+.newsletter {
+    background: #201a10;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+}
+
+.newsletter p {
+    color: var(--gray);
+    font-size: 12px;
+    margin: 18px 0 30px;
+}
+
+.newsletter form {
+    display: flex;
+    max-width: 520px;
+    margin: auto;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--gold);
+    background: #0b0a08;
+    color: white;
+    outline: none;
+}
+
+.newsletter button {
+    padding: 17px 25px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #0b0a08;
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+footer {
+    padding: 75px 8% 25px;
+    background: #080705;
+    border-top: 1px solid #c6a15b40;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 55px;
+}
+
+.footer-about p {
+    max-width: 330px;
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 2.2;
+    margin-top: 25px;
+}
+
+.footer-column h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    margin: 14px 0;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    padding-top: 25px;
+    text-align: center;
+    color: #80796e;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ===============================
+   BACK TO TOP
+================================ */
+
+.back-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 22px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===============================
+   SCROLL REVEAL
+================================ */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media(max-width: 1050px) {
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .signature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chef-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+
+    .navbar {
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        padding: 30px;
+        background: #0c0a07;
+        border-bottom: 1px solid var(--gold);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .hero-description {
+        margin: auto auto 30px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        height: 380px;
+        max-width: 350px;
+    }
+
+    .hero-image::after {
+        right: 0;
+    }
+
+    .about,
+    .experience {
+        grid-template-columns: 1fr;
+    }
+
+    .about-main {
+        height: 400px;
+    }
+
+    .about-content h2,
+    .experience-content h2 {
+        font-size: 38px;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-card {
+        height: 420px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+    }
+
+    .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .gallery-item:nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .review-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-form button {
+        grid-column: span 1;
+    }
+
+    .reservation-box {
+        padding: 40px 20px;
+    }
+
+    .reservation-box h2 {
+        font-size: 35px;
+    }
+}
+
+@media(max-width: 450px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .menu-item {
+        gap: 13px;
+        padding: 12px;
+    }
+
+    .menu-item img {
+        width: 95px;
+        height: 105px;
+    }
+
+    .menu-details h3 {
+        font-size: 17px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chef-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-stats {
+        gap: 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsletter h2 {
+        font-size: 34px;
+    }
+
+}
+
+</style>
+</head>
+
+<body class="loading">
+
+<!-- LOADING SCREEN -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-logo">BEANS BLOSSOM</div>
+
+        <div class="loader-subtitle">
+            THE ART OF COFFEE
+        </div>
+
+        <div class="loader-line">
+            <div class="loader-progress"></div>
+        </div>
+
+        <div class="loader-number" id="loaderNumber">00%</div>
+
+    </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+            BEANS BLOSSOM
+            <small>CAFE & DESSERTS</small>
+        </a>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">OUR STORY</a></li>
+            <li><a href="#signature">SIGNATURE</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#gallery">GALLERY</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+            <li><a href="#reservation" class="nav-button">RESERVE A TABLE</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">AN EXPERIENCE BEYOND COFFEE</span>
+
+        <h1>
+            Taste The
+            Art Of
+            <span>Elegance.</span>
+        </h1>
+
+        <p class="hero-description">
+            A destination where exceptional coffee,
+            exquisite desserts and timeless atmosphere
+            come together. Discover the pleasure of slowing
+            down and enjoying life's finest little moments.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#menu" class="button">EXPLORE THE MENU</a>
+
+            <a href="#about" class="button secondary-button">
+                DISCOVER OUR STORY
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900"
+        alt="Premium coffee">
+
+    </div>
+
+</section>
+
+
+<!-- MOVING TEXT -->
+
+<div class="marquee">
+
+    <div class="marquee-track">
+
+        <span>CRAFTED WITH PASSION</span>
+        <span>FRESHLY BREWED</span>
+        <span>AN ELEVATED EXPERIENCE</span>
+        <span>THE FINEST FLAVOURS</span>
+        <span>CRAFTED WITH PASSION</span>
+        <span>FRESHLY BREWED</span>
+        <span>AN ELEVATED EXPERIENCE</span>
+        <span>THE FINEST FLAVOURS</span>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section class="about reveal" id="about">
+
+    <div class="about-gallery">
+
+        <img
+        class="about-main"
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+        alt="Elegant coffee shop">
+
+        <img
+        class="about-small"
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+        alt="Coffee preparation">
+
+    </div>
+
+    <div class="about-content">
+
+        <span class="eyebrow">A STORY OF FLAVOUR</span>
+
+        <h2>
+            More Than A Cafe.
+            A World Of <span class="gold">Its Own.</span>
+        </h2>
+
+        <p>
+            At Beans Blossom, we believe that the finest
+            experiences begin with the smallest details.
+            From the aroma of freshly ground beans to the
+            elegance of every beautifully prepared plate,
+            everything has been thoughtfully created.
+        </p>
+
+        <p>
+            Our philosophy is simple: exceptional ingredients,
+            genuine hospitality and an atmosphere that makes
+            every visit worth remembering.
+        </p>
+
+        <div class="about-stats">
+
+            <div class="stat">
+                <h3>100%</h3>
+                <p>Fresh Ingredients</p>
+            </div>
+
+            <div class="stat">
+                <h3>50+</h3>
+                <p>Unique Creations</p>
+            </div>
+
+            <div class="stat">
+                <h3>5 Star</h3>
+                <p>Quality Experience</p>
+            </div>
+
+        </div>
+
+        <a href="#signature" class="button">EXPLORE OUR WORLD</a>
+
+    </div>
+
+</section>
+
+
+<!-- SIGNATURE COLLECTION -->
+
+<section class="signature" id="signature">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">THE HOUSE COLLECTION</span>
+
+        <h2>Our Signature <span class="gold">Creations</span></h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Thoughtfully prepared favourites that define
+            the Beans Blossom experience.
+        </p>
+
+    </div>
+
+    <div class="signature-grid">
+
+        <div class="signature-card reveal">
+
+            <img
+            src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=800"
+            alt="Signature cappuccino">
+
+            <div class="signature-overlay">
+                <span>01 / COFFEE COLLECTION</span>
+                <h3>Golden Cappuccino</h3>
+                <p>Silky milk, rich espresso and a delicate finish.</p>
+            </div>
+
+        </div>
+
+
+        <div class="signature-card reveal">
+
+            <img
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
+            alt="Chocolate cake">
+
+            <div class="signature-overlay">
+                <span>02 / DESSERT COLLECTION</span>
+                <h3>Midnight Chocolate</h3>
+                <p>Deep chocolate flavour with beautifully layered textures.</p>
+            </div>
+
+        </div>
+
+
+        <div class="signature-card reveal">
+
+            <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"
+            alt="Iced coffee">
+
+            <div class="signature-overlay">
+                <span>03 / COLD COLLECTION</span>
+                <h3>Velvet Iced Coffee</h3>
+                <p>A refreshing blend with a smooth and creamy character.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">A TASTE OF PERFECTION</span>
+
+        <h2>The <span class="gold">Menu</span></h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Discover a carefully curated selection
+            of drinks and freshly prepared delicacies.
+        </p>
+
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Espresso">
+
+            <div class="menu-details">
+                <h3>Classic Espresso</h3>
+                <p>Intense coffee with a beautifully balanced finish.</p>
+
+                <div class="menu-bottom">
+                    <small>HOT COFFEE</small>
+                    <strong>Rs. 450</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=400" alt="Cappuccino">
+
+            <div class="menu-details">
+                <h3>Velvet Cappuccino</h3>
+                <p>Rich espresso beneath perfectly steamed milk.</p>
+
+                <div class="menu-bottom">
+                    <small>HOT COFFEE</small>
+                    <strong>Rs. 550</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Iced coffee">
+
+            <div class="menu-details">
+                <h3>Caramel Iced Coffee</h3>
+                <p>Chilled coffee with a smooth caramel sweetness.</p>
+
+                <div class="menu-bottom">
+                    <small>COLD COFFEE</small>
+                    <strong>Rs. 600</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Chocolate cake">
+
+            <div class="menu-details">
+                <h3>Chocolate Indulgence</h3>
+                <p>Rich chocolate layers finished with smooth cream.</p>
+
+                <div class="menu-bottom">
+                    <small>DESSERT</small>
+                    <strong>Rs. 700</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Croissant">
+
+            <div class="menu-details">
+                <h3>Butter Croissant</h3>
+                <p>Golden, flaky pastry with a delicate buttery taste.</p>
+
+                <div class="menu-bottom">
+                    <small>BAKERY</small>
+                    <strong>Rs. 400</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Berry dessert">
+
+            <div class="menu-details">
+                <h3>Berry Cream Delight</h3>
+                <p>A delightful combination of cream and fruity flavours.</p>
+
+                <div class="menu-bottom">
+                    <small>DESSERT</small>
+                    <strong>Rs. 650</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400" alt="Milkshake">
+
+            <div class="menu-details">
+                <h3>Classic Milkshake</h3>
+                <p>Thick, creamy and freshly prepared.</p>
+
+                <div class="menu-bottom">
+                    <small>BEVERAGE</small>
+                    <strong>Rs. 580</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="menu-item reveal">
+
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Mocha">
+
+            <div class="menu-details">
+                <h3>Signature Mocha</h3>
+                <p>Espresso and chocolate in a luxurious combination.</p>
+
+                <div class="menu-bottom">
+                    <small>HOT COFFEE</small>
+                    <strong>Rs. 620</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROMOTION -->
+
+<section class="promotion">
+
+    <div class="promotion-content reveal">
+
+        <span>THE PERFECT ESCAPE</span>
+
+        <h2>
+            An Ordinary Day,
+            Made <span class="gold">Extraordinary.</span>
+        </h2>
+
+        <p>
+            Step away from the rush of everyday life.
+            Discover an inviting atmosphere, memorable
+            flavours and the simple pleasure of a perfect cup.
+        </p>
+
+        <a href="#reservation" class="button">PLAN YOUR VISIT</a>
+
+    </div>
+
+</section>
+
+
+<!-- CHEF SELECTION -->
+
+<section class="chef-section">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">FRESH FROM OUR KITCHEN</span>
+
+        <h2>Chef's <span class="gold">Selection</span></h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Beautifully prepared delicacies for every occasion.
+        </p>
+
+    </div>
+
+    <div class="chef-grid">
+
+        <div class="chef-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Cream dessert">
+
+            <div class="chef-info">
+                <span>HOUSE DESSERT</span>
+                <h3>Vanilla Cream</h3>
+                <p>Delicate sweetness with a smooth, creamy finish.</p>
+            </div>
+
+        </div>
+
+
+        <div class="chef-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Fresh bread">
+
+            <div class="chef-info">
+                <span>BAKERY SPECIAL</span>
+                <h3>Artisan Bread</h3>
+                <p>Freshly baked with a golden crust and soft centre.</p>
+            </div>
+
+        </div>
+
+
+        <div class="chef-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Donuts">
+
+            <div class="chef-info">
+                <span>DAILY FAVOURITE</span>
+                <h3>Glazed Donuts</h3>
+                <p>Soft baked treats with a beautifully sweet glaze.</p>
+            </div>
+
+        </div>
+
+
+        <div class="chef-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="Fresh cake">
+
+            <div class="chef-info">
+                <span>SEASONAL CREATION</span>
+                <h3>Berry Cake</h3>
+                <p>A beautiful dessert with fruity layers and cream.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section>
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">THE DIFFERENCE IS IN THE DETAILS</span>
+
+        <h2>Why Beans <span class="gold">Blossom?</span></h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card reveal">
+            <div class="why-number">01</div>
+            <h3>Exceptional Quality</h3>
+            <p>Carefully selected ingredients and attention to every detail.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="why-number">02</div>
+            <h3>Beautiful Ambience</h3>
+            <p>A sophisticated setting designed for comfort and relaxation.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="why-number">03</div>
+            <h3>Freshly Prepared</h3>
+            <p>Every creation prepared with care, freshness and passion.</p>
+        </div>
+
+        <div class="why-card reveal">
+            <div class="why-number">04</div>
+            <h3>Warm Hospitality</h3>
+            <p>Thoughtful service that makes every visit memorable.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section class="experience reveal">
+
+    <div>
+
+        <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000"
+        alt="Luxury cafe interior">
+
+    </div>
+
+    <div class="experience-content">
+
+        <span>THE BEANS BLOSSOM EXPERIENCE</span>
+
+        <h2>
+            Where Moments
+            Become <span class="gold">Memories.</span>
+        </h2>
+
+        <p>
+            Designed for meaningful conversations,
+            peaceful afternoons and unforgettable gatherings,
+            our space brings together elegant surroundings
+            and the comfort of a welcoming neighbourhood cafe.
+        </p>
+
+        <p>
+            Whether you are meeting friends or enjoying
+            a quiet moment alone, there is always a place
+            waiting for you at Beans Blossom.
+        </p>
+
+        <a href="#contact" class="button">FIND OUR CAFE</a>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">A VISUAL JOURNEY</span>
+
+        <h2>Inside Our <span class="gold">World</span></h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            A collection of little details that make
+            Beans Blossom unforgettable.
+        </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900" alt="Coffee preparation">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Fresh espresso">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700" alt="Cafe design">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate dessert">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" alt="Coffee and cafe">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Fresh croissant">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Iced coffee">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">KIND WORDS</span>
+
+        <h2>Guest <span class="gold">Experiences</span></h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            The best part of what we do is making
+            every guest feel welcome.
+        </p>
+
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                "A beautifully designed place with an atmosphere
+                that feels both luxurious and welcoming.
+                The coffee is truly wonderful."
+            </p>
+            <h3>Sarah Ahmed</h3>
+        </div>
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                "The desserts are outstanding and the presentation
+                is beautiful. Every visit feels like a special occasion."
+            </p>
+            <h3>Hassan Ali</h3>
+        </div>
+
+        <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                "A lovely setting for spending time with friends.
+                Excellent service, delicious treats and a wonderful experience."
+            </p>
+            <h3>Emily Rose</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reservation">
+
+    <div class="reservation-box reveal">
+
+        <span>YOUR TABLE AWAITS</span>
+
+        <h2>Make It A <span class="gold">Special Day.</span></h2>
+
+        <p>
+            Reserve your place and let us make
+            your next visit a memorable one.
+        </p>
+
+        <form class="reservation-form" id="bookingForm">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="date" required>
+
+            <select required>
+                <option value="">Number of Guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5 or More Guests</option>
+            </select>
+
+            <button class="button" type="submit">
+                REQUEST A RESERVATION
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-heading reveal">
+
+        <span class="eyebrow">WE WOULD LOVE TO SEE YOU</span>
+
+        <h2>Get In <span class="gold">Touch</span></h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card reveal">
+            <div class="number">01</div>
+            <h3>Visit Our Cafe</h3>
+            <p>Your City, Pakistan</p>
+        </div>
+
+        <div class="contact-card reveal">
+            <div class="number">02</div>
+            <h3>Call Our Team</h3>
+            <p>+92 300 1234567</p>
+        </div>
+
+        <div class="contact-card reveal">
+            <div class="number">03</div>
+            <h3>Write To Us</h3>
+            <p>hello@beansblossom.com</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+    <h2>Stay A Little <span class="gold">Closer.</span></h2>
+
+    <p>
+        Be the first to discover our latest creations,
+        seasonal favourites and special announcements.
+    </p>
+
+    <form id="newsletterForm">
+
+        <input type="email" placeholder="Your email address" required>
+
+        <button type="submit">SUBSCRIBE</button>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <a href="#home" class="logo">
+                BEANS BLOSSOM
+                <small>CAFE & DESSERTS</small>
+            </a>
+
+            <p>
+                A celebration of exceptional coffee,
+                beautiful flavours and thoughtful hospitality.
+                Discover a place where every detail matters
+                and every visit tells a story.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="#home">Home</a>
+            <a href="#about">Our Story</a>
+            <a href="#signature">Signature Collection</a>
+            <a href="#menu">Our Menu</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Discover</h3>
+
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Guest Experiences</a>
+            <a href="#reservation">Reservations</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Opening Hours</h3>
+
+            <a href="#contact">Monday - Friday</a>
+            <a href="#contact">10 AM - 11 PM</a>
+            <a href="#contact">Saturday - Sunday</a>
+            <a href="#contact">10 AM - 12 AM</a>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 BEANS BLOSSOM. ALL RIGHTS RESERVED.
+
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<a href="#home" class="back-top" id="backTop">↑</a>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* LOADING SCREEN */
+
+let progress = 0;
+
+let loaderNumber = document.getElementById("loaderNumber");
+
+let loadingInterval = setInterval(() => {
+
+    progress += 2;
+
+    if(progress >= 100) {
+
+        progress = 100;
+
+        clearInterval(loadingInterval);
+
+    }
+
+    loaderNumber.textContent =
+    String(progress).padStart(2, "0") + "%";
+
+}, 45);
+
+
+window.addEventListener("load", function() {
+
+    setTimeout(() => {
+
+        document.getElementById("loader").classList.add("hide");
+
+        document.body.classList.remove("loading");
+
+    }, 2600);
+
+});
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document.getElementById("navLinks").classList.toggle("show");
+
+}
+
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navLinks").classList.remove("show");
+
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* BACK TO TOP */
+
+window.addEventListener("scroll", () => {
+
+    const button = document.getElementById("backTop");
+
+    if(window.scrollY > 500) {
+
+        button.classList.add("show");
+
+    } else {
+
+        button.classList.remove("show");
+
+    }
+
+});
+
+
+/* 3D MOUSE EFFECT */
+
+document.querySelectorAll(".signature-card").forEach(card => {
+
+    card.addEventListener("mousemove", (e) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+
+        const y = e.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 10;
+
+        const rotateX = ((y / rect.height) - 0.5) * -10;
+
+        card.style.transform =
+        `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+
+/* RESERVATION DEMO */
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Thank you! Your reservation request has been received.");
+
+    this.reset();
+
+});
+
+
+/* NEWSLETTER DEMO */
+
+document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Thank you for joining Beans Blossom!");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
