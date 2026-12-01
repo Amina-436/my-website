@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spice Courtyard | Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --wine:#641d31;--wine2:#8c3048;--gold:#c9a45c;
+ --cream:#faf5ec;--paper:#fffdf9;--ink:#30242a;
+ --muted:#82777a;--line:#eadfce;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--ink);transition:.3s}
+body.dark{--cream:#171316;--paper:#241d21;--ink:#f8eee7;--muted:#c4b4b5;--line:#49363e}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{width:100%;display:block;object-fit:cover}
+a{text-decoration:none;color:inherit}
+section{padding:85px 7%}
+.container{max-width:1250px;margin:auto}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:600}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font:700 clamp(34px,5vw,52px) 'Cormorant Garamond',serif;margin:8px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.btn{border:0;background:var(--wine);color:white;padding:13px 22px;border-radius:4px;font-size:12px;letter-spacing:1px;transition:.3s}
+.btn:hover{background:var(--gold);color:#21151a;transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--wine);border:1px solid var(--wine)}
+body.dark .btn-outline{color:var(--gold);border-color:var(--gold)}
+header{height:76px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.logo{font:700 27px 'Cormorant Garamond',serif;color:var(--wine)}
+body.dark .logo{color:var(--gold)}
+.logo span{display:block;font:9px Poppins;letter-spacing:4px;text-align:center}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:11px;letter-spacing:1px;font-weight:500}
+nav a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:4px}
+#menuToggle{display:none}
+.hero{min-height:620px;padding:80px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;background:var(--cream);color:var(--ink);position:relative;overflow:hidden}
+.hero h1{font:700 clamp(48px,7vw,82px)/.98 'Cormorant Garamond',serif;margin:18px 0}
+.hero h1 span{color:var(--wine)}
+.hero p{max-width:490px;color:var(--muted);line-height:1.9;font-size:13px;margin-bottom:25px}
+.hero-image{height:430px;border:7px solid rgba(201,164,92,.72);border-radius:48% 48% 5px 5px;overflow:hidden;animation:float 5s ease-in-out infinite;box-shadow:0 14px 35px rgba(45,25,30,.12);background:#f3e8df}
+.hero-image img{height:100%;filter:saturate(.88) contrast(1.06)}
+.hero-image img:hover{transform:scale(1.06)}
+.hero-image img{transition:1s}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-grid img{height:390px;border-radius:4px}
+.about-grid h2{font:700 48px 'Cormorant Garamond',serif;margin:12px 0}
+.about-grid p{color:var(--muted);line-height:1.9;font-size:13px;margin-bottom:20px}
+.deals-section{background:#2c151e;color:white}
+.deals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.deal-card{background:#40232e;border:1px solid #68414a;overflow:hidden;transition:.4s;animation:slideUp .7s both}
+.deal-card:hover{transform:translateY(-9px);box-shadow:0 15px 35px #10080b80}
+.deal-card img{height:175px}
+.deal-info{padding:18px}
+.deal-info h3{font:600 25px 'Cormorant Garamond',serif}
+.deal-info p{font-size:11px;color:#d8c5c4;line-height:1.7;margin:8px 0}
+.deal-price{color:#e4c47f;font-size:19px;font-weight:600;margin:10px 0}
+.deal-old{text-decoration:line-through;color:#b7a2a4;font-size:12px;margin-left:8px}
+.deal-card .btn{width:100%;background:var(--gold);color:#24151b}
+.menu-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.search-box{flex:1;min-width:210px;padding:13px 16px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:4px}
+.budget-filter{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--paper);padding:18px;border:1px solid var(--line);margin-bottom:25px;flex-wrap:wrap}
+.budget-filter h3{font:600 24px 'Cormorant Garamond',serif}
+.budget-filter p{font-size:11px;color:var(--muted)}
+.budget-filter.active{border-color:var(--gold);background:#f0e5d2}
+body.dark .budget-filter.active{background:#382b2c}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 35px}
+.cat-btn{padding:10px 17px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:30px;font-size:11px;transition:.25s}
+.cat-btn:hover,.cat-btn.active{background:var(--wine);color:white;border-color:var(--wine)}
+.category-section{margin:45px 0}
+.category-heading{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.category-heading h3{font:700 34px 'Cormorant Garamond',serif}
+.category-heading span{height:1px;background:var(--line);flex:1}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food-card{background:var(--paper);border:1px solid var(--line);overflow:hidden;position:relative;animation:cardReveal .65s both;transition:.35s}
+.food-card:hover{transform:translateY(-8px);box-shadow:0 16px 32px #4b293018}
+.food-card .food-img{height:210px;overflow:hidden;position:relative}
+.food-card .food-img img{height:100%;transition:.7s}
+.food-card:hover .food-img img{transform:scale(1.09)}
+.food-info{padding:18px}
+.food-info h4{font:600 25px 'Cormorant Garamond',serif}
+.food-info p{font-size:11px;color:var(--muted);line-height:1.7;min-height:37px;margin:7px 0}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.food-price{font-weight:600;color:var(--wine)}
+body.dark .food-price{color:var(--gold)}
+.food-buttons{display:flex;gap:6px}
+.small-btn{border:0;background:var(--wine);color:white;padding:9px 11px;border-radius:3px;font-size:11px}
+.heart{position:absolute;top:12px;right:12px;background:white;border:0;border-radius:50%;width:34px;height:34px;color:#641d31;font-size:17px}
+.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.gallery-section{background:var(--paper)}
+.interior-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:15px}
+.interior-grid img{height:100%;border-radius:5px;transition:.5s;filter:saturate(.86)}
+.interior-grid img:hover{transform:scale(1.025);filter:brightness(.82) saturate(1.05)}
+.interior-grid .tall{grid-row:span 2}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.account-stat{background:var(--cream);border:1px solid var(--line);padding:20px;text-align:center}
+.account-stat strong{display:block;font:700 32px 'Cormorant Garamond',serif;color:var(--gold)}
+.account-stat span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.activity-row{padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px}
+.activity-row time{color:var(--gold);font-size:10px;text-align:right}
+.account-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.account-box h3{font:600 25px 'Cormorant Garamond',serif;margin-bottom:12px;color:var(--wine)}
+body.dark .account-box h3{color:var(--gold)}
+.cart-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:25px}
+.cart-box,.account-box{background:var(--paper);border:1px solid var(--line);padding:22px}
+.cart-item{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+.cart-item img{width:75px;height:75px}
+.cart-item h4{font:600 21px 'Cormorant Garamond',serif}
+.cart-item p{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px;margin-top:6px}
+.qty button{width:25px;height:25px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.cart-total{font:700 28px 'Cormorant Garamond',serif;margin:18px 0}
+.modal{position:fixed;inset:0;background:#12090dcc;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-content{background:var(--paper);color:var(--ink);width:min(500px,100%);max-height:90vh;overflow:auto;padding:25px;position:relative;animation:zoomIn .3s}
+.modal-content img{height:220px;margin-bottom:15px}
+.modal-content h2{font:700 35px 'Cormorant Garamond',serif}
+.close{position:absolute;right:15px;top:10px;border:0;background:transparent;color:var(--ink);font-size:25px}
+.modal-content p{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0}
+.modal-content input{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+footer{background:#24131b;color:white;padding:50px 7%;text-align:center}
+footer h2{font:700 35px 'Cormorant Garamond',serif;color:var(--gold)}
+footer p{font-size:12px;color:#d5c3c4;margin:10px}
+.reveal{animation:slideUp .8s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #c9a45c55}50%{box-shadow:0 0 0 9px #c9a45c00}}
+.loader{position:fixed;inset:0;background:#24131b;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);transition:.5s}
+.loader h1{font:700 44px 'Cormorant Garamond',serif}
+.loader-line{height:3px;width:160px;background:#68414a;margin-top:20px;overflow:hidden}
+.loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--gold);animation:load 1.2s infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--wine);color:white;padding:14px 20px;z-index:150;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:76px;left:0;width:100%;background:var(--paper);padding:22px;flex-direction:column}
+ nav.open{display:flex}
+ #menuToggle{display:block}
+ .hero{grid-template-columns:1fr}.hero-image{height:300px}
+ .deals-grid{grid-template-columns:repeat(2,1fr)}
+ .interior-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 190px}.interior-grid .tall{grid-row:auto}
+ .food-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ section{padding:60px 5%}
+ header{padding:0 5%}
+ .logo{font-size:22px}
+ .hero{padding:65px 6%}
+ .hero-image{height:250px}
+ .deals-grid,.food-grid{grid-template-columns:1fr}
+ .interior-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px}
+ .about-grid,.cart-layout,.account-columns{grid-template-columns:1fr}
+ .about-grid img{height:260px}
+ .food-card .food-img{height:230px}
+ .nav-actions{gap:4px}
+ .icon-btn{padding:8px}
+}
+</style>
+</head>
+
+<body>
+<div class="loader" id="loader">
+ <h1>THE SPICE COURTYARD</h1>
+ <p style="letter-spacing:4px;font-size:10px">A TASTE OF ELEGANCE</p>
+ <div class="loader-line"></div>
+</div>
+
+<header>
+ <a class="logo" href="#home">THE SPICE COURTYARD<span>FINE DINING</span></a>
+ <nav id="nav">
+  <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#deals">DEALS</a>
+  <a href="#menu">OUR MENU</a><a href="#gallery">OUR SPACE</a><a href="#account">MY ACCOUNT</a><a href="#cart">CART</a>
+ </nav>
+ <div class="nav-actions">
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+  <button class="icon-btn" onclick="openLogin()">LOGIN</button>
+  <button class="icon-btn" onclick="document.querySelector('#cart').scrollIntoView()">CART <span id="cartCount">0</span></button>
+  <button class="icon-btn" id="menuToggle" onclick="document.querySelector('#nav').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="eyebrow">WELCOME TO OUR RESTAURANT</div>
+  <h1>Where Taste<br>Meets <span>Elegance.</span></h1>
+  <p>Discover a beautiful dining experience with carefully prepared dishes, fresh ingredients and unforgettable flavours. Welcome to The Spice Courtyard.</p>
+  <a class="btn" href="#menu">EXPLORE OUR MENU</a> <a class="btn btn-outline" href="#about" style="border-color:#d4b16d;color:#f8ead1;margin-left:8px">DISCOVER MORE</a>
+ </div>
+ <div class="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=90" alt="Freshly prepared gourmet food with rich warm colours"></div>
+</section>
+
+<section id="about">
+ <div class="container about-grid">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900" alt="Restaurant interior">
+  <div><div class="eyebrow">OUR STORY</div><h2>A Place Made For Food Lovers</h2>
+  <p>At The Spice Courtyard, every dish is prepared with care. We bring together delicious recipes, fresh ingredients and a welcoming atmosphere to make every visit special.</p>
+  <a href="#menu" class="btn">DISCOVER OUR MENU</a></div>
+ </div>
+</section>
+
+<section class="deals-section" id="deals">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">EXCLUSIVE OFFERS</div><h2>Special Deals & Combos</h2><p style="color:#d8c5c4">More flavour, more value, more reasons to enjoy.</p></div>
+  <div class="deals-grid" id="dealsGrid"></div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">FRESHLY PREPARED</div><h2>Explore Our Menu</h2><p>Choose your favourite food from our special categories.</p></div>
+  <div class="menu-tools">
+   <input class="search-box" id="searchInput" placeholder="Search your favourite food..." oninput="renderMenu()">
+   <button class="btn btn-outline" onclick="document.getElementById('searchInput').value='';budgetOnly=false;activeCategory='All';renderMenu()">RESET FILTERS</button>
+  </div>
+  <div class="budget-filter" id="budgetBox">
+   <div><h3>Find Food Within Your Budget</h3><p>Show dishes costing under Rs. 1,000.</p></div>
+   <button class="btn" id="budgetButton" onclick="toggleBudget()">SHOW UNDER RS. 1000</button>
+  </div>
+  <div class="categories" id="categories"></div>
+  <div id="categorySections"></div>
+ </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">STEP INSIDE</div><h2>Our Restaurant Spaces</h2><p style="color:var(--muted);font-size:13px">Explore the warm atmosphere, elegant dining spaces and beautiful details of our restaurant.</p></div>
+  <div class="interior-grid">
+   <img class="tall" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90" alt="Elegant restaurant interior">
+   <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=90" alt="Warm restaurant seating">
+   <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=90" alt="Restaurant tables and ambience">
+   <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=90" alt="Fine dining room">
+   <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=90" alt="Elegant table setting">
+  </div>
+ </div>
+</section>
+
+<section id="cart">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">YOUR SELECTION</div><h2>Shopping Cart</h2></div>
+  <div class="cart-layout">
+   <div class="cart-box"><div id="cartItems"></div></div>
+   <div class="cart-box">
+    <h3 style="font:600 28px 'Cormorant Garamond',serif">Order Summary</h3>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px">Your total amount</p>
+    <div class="cart-total" id="cartTotal">Rs. 0</div>
+    <button class="btn" style="width:100%" onclick="checkout()">PLACE ORDER</button>
+    <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="clearCart()">CLEAR CART</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="account">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>My Account & Activity</h2><p>View your profile, orders, favourites and everything you have explored on this website.</p></div>
+  <div class="account-box" id="accountContent">
+   <h3>Welcome to Your Account</h3>
+   <p style="color:var(--muted);font-size:12px;margin:8px 0">Please login to view your order history, favourite dishes and website activity.</p>
+   <button class="btn" style="margin-top:15px" onclick="openLogin()">LOGIN TO YOUR ACCOUNT</button>
+  </div>
+ </div>
+</section>
+
+<section id="addProduct">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">CUSTOM MENU</div><h2>Add Your Own Product</h2></div>
+  <div class="account-box">
+   <input class="search-box" id="newName" placeholder="Product name" style="width:100%;margin-bottom:10px">
+   <input class="search-box" id="newPrice" type="number" placeholder="Price in rupees" style="width:100%;margin-bottom:10px">
+   <input class="search-box" id="newImage" placeholder="Image URL (optional)" style="width:100%;margin-bottom:10px">
+   <button class="btn" onclick="addProduct()">ADD PRODUCT</button>
+   <div id="customProducts" style="margin-top:18px"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <h2>THE SPICE COURTYARD</h2>
+ <p>A TASTE OF ELEGANCE</p>
+ <p>Fresh flavours. Beautiful moments. Memorable dining.</p>
+ <p>Contact: <a href="mailto:hello@spicecourtyard.example">Email Us</a></p>
+ <p>© 2026 The Spice Courtyard</p>
+</footer>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+ <div class="modal-content"><button class="close" onclick="closeModal('detailModal')">×</button><div id="detailContent"></div></div>
+</div>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal('loginModal')">×</button>
+  <h2>Welcome Back</h2><p>Enter your details to create your local demo profile.</p>
+  <label>Your name</label><input id="loginName" placeholder="Your name">
+  <label>Email address</label><input id="loginEmail" type="email" placeholder="name@example.com">
+  <button class="btn" style="width:100%" onclick="login()">SAVE PROFILE</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const image = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
+const fallback = image("photo-1547592180-85f173990554");
+
+const foods = [
+{id:1,name:"Cheese Balls",cat:"Starters",price:850,desc:"Crispy golden cheese bites with a creamy centre.",img:image("photo-1548340748-6d2b7d7da280")},
+{id:2,name:"Chicken Wings",cat:"Starters",price:1250,desc:"Juicy wings with a delicious house seasoning.",img:image("photo-1527477396000-e27163b481c2")},
+{id:3,name:"Garlic Bread",cat:"Starters",price:650,desc:"Toasted bread with garlic butter and herbs.",img:image("photo-1571066811602-716837d681de")},
+{id:4,name:"Loaded Nachos",cat:"Starters",price:950,desc:"Crunchy nachos with cheese and fresh toppings.",img:image("photo-1513456852971-30c0b8199d4d")},
+{id:5,name:"Crispy Fries",cat:"Starters",price:550,desc:"Golden crispy fries with a house dip.",img:image("photo-1573080496219-bb080dd4f877")},
+{id:6,name:"Chicken Nuggets",cat:"Starters",price:780,desc:"Crunchy chicken bites served with sauce.",img:image("photo-1562967914-608f82629710")},
+{id:7,name:"Dynamite Prawns",cat:"Starters",price:1650,desc:"Crispy prawns coated in a creamy spicy sauce.",img:image("photo-1565680018434-b513d5e5fd47")},
+{id:8,name:"Stuffed Mushrooms",cat:"Starters",price:1100,desc:"Mushrooms filled with a savoury cheese mixture.",img:image("photo-1504545102780-26774c1bb073")},
+{id:9,name:"Chicken Samosa",cat:"Starters",price:500,desc:"Crispy pastry with a savoury chicken filling.",img:image("photo-1601050690597-df0568f70950")},
+{id:10,name:"Spring Rolls",cat:"Starters",price:600,desc:"Crispy rolls with fresh vegetable filling.",img:image("photo-1544025162-d76694265947")},
+
+{id:11,name:"Grilled Chicken",cat:"Chicken & Burgers",price:2200,desc:"Tender grilled chicken with signature spices.",img:image("photo-1532550907401-a500c9a57435")},
+{id:12,name:"Classic Beef Burger",cat:"Chicken & Burgers",price:1200,desc:"Juicy burger with fresh lettuce and sauce.",img:image("photo-1568901346375-23c9450c58cd")},
+{id:13,name:"Zinger Burger",cat:"Chicken & Burgers",price:1050,desc:"Crispy chicken fillet with creamy sauce.",img:image("photo-1606755962773-d324e0a13086")},
+{id:14,name:"Chicken Cheese Burger",cat:"Chicken & Burgers",price:1450,desc:"Chicken patty with melted cheese.",img:image("photo-1553979459-d2229ba7433a")},
+{id:15,name:"Chicken Steak",cat:"Chicken & Burgers",price:2600,desc:"Grilled chicken steak with rich sauce.",img:image("photo-1600891964599-f61ba0e24092")},
+{id:16,name:"BBQ Chicken",cat:"Chicken & Burgers",price:2800,desc:"Smoky BBQ chicken with a flavourful glaze.",img:image("photo-1527477396000-e27163b481c2")},
+
+{id:17,name:"Alfredo Pasta",cat:"Pasta",price:1450,desc:"Creamy white sauce pasta with herbs.",img:image("photo-1645112411341-6c4fd023714a")},
+{id:18,name:"Fettuccine Pasta",cat:"Pasta",price:1650,desc:"Silky pasta with a rich creamy sauce.",img:image("photo-1551183053-bf91a1d81141")},
+{id:19,name:"Arrabbiata Pasta",cat:"Pasta",price:1350,desc:"Pasta with a bold tomato and chilli sauce.",img:image("photo-1473093295043-cdd812d0e601")},
+{id:20,name:"Chicken Lasagna",cat:"Pasta",price:1850,desc:"Layered pasta with chicken and cheese.",img:image("photo-1574894709920-11b28e7367e3")},
+{id:21,name:"Mac and Cheese",cat:"Pasta",price:1250,desc:"Comforting macaroni in a cheesy sauce.",img:image("photo-1543339494-b4cd4f7ba686")},
+
+{id:22,name:"Margherita Pizza",cat:"Pizza",price:1350,desc:"Classic pizza with tomato, basil and cheese.",img:image("photo-1574071318508-1cdbab80d002")},
+{id:23,name:"Chicken Tikka Pizza",cat:"Pizza",price:2500,desc:"Tikka chicken, cheese and special sauce.",img:image("photo-1513104890138-7c749659a591")},
+{id:24,name:"Fajita Pizza",cat:"Pizza",price:2200,desc:"Chicken fajita topping with fresh peppers.",img:image("photo-1571407970349-bc81e7e96d47")},
+{id:25,name:"Pepperoni Pizza",cat:"Pizza",price:2400,desc:"Classic cheesy pizza with savoury topping.",img:image("photo-1628840042765-356cda07504e")},
+{id:26,name:"Cheese Lover Pizza",cat:"Pizza",price:2700,desc:"A delicious mix of melted cheeses.",img:image("photo-1579751626657-72bc17010498")},
+
+{id:27,name:"Beef Steak",cat:"Main Course",price:2900,desc:"Tender steak served with a rich sauce.",img:image("photo-1600891964599-f61ba0e24092")},
+{id:28,name:"Chicken Parmesan",cat:"Main Course",price:2350,desc:"Chicken with tomato sauce and melted cheese.",img:image("photo-1632778149955-e80f8ceca2e8")},
+{id:29,name:"Grilled Fish",cat:"Main Course",price:2800,desc:"Fresh fish grilled with herbs and lemon.",img:image("photo-1519708227418-c8fd9a32b7a2")},
+{id:30,name:"Chicken Shashlik",cat:"Main Course",price:1950,desc:"Chicken and vegetables in a tangy sauce.",img:image("photo-1532550907401-a500c9a57435")},
+{id:31,name:"Creamy Chicken",cat:"Main Course",price:2100,desc:"Chicken cooked in a smooth creamy sauce.",img:image("photo-1603894584373-5ac82b2ae398")},
+
+{id:32,name:"Chicken Biryani",cat:"Rice & Asian",price:950,desc:"Aromatic rice with spiced chicken.",img:image("photo-1563379091339-03246963d96c")},
+{id:33,name:"Beef Biryani",cat:"Rice & Asian",price:1150,desc:"Fragrant rice with tender beef pieces.",img:image("photo-1512058564366-18510be2db19")},
+{id:34,name:"Chicken Fried Rice",cat:"Rice & Asian",price:1050,desc:"Wok-fried rice with chicken and vegetables.",img:image("photo-1603133872878-684f208fb84b")},
+{id:35,name:"Chicken Chow Mein",cat:"Rice & Asian",price:1250,desc:"Noodles tossed with chicken and vegetables.",img:image("photo-1585032226651-759b368d7246")},
+{id:36,name:"Vegetable Rice",cat:"Rice & Asian",price:850,desc:"Lightly seasoned rice with fresh vegetables.",img:image("photo-1512058564366-18510be2db19")},
+
+{id:37,name:"Club Sandwich",cat:"Fast Food",price:950,desc:"A layered sandwich with fresh ingredients.",img:image("photo-1553909489-cd47e0ef937f")},
+{id:38,name:"Chicken Wrap",cat:"Fast Food",price:850,desc:"Soft wrap filled with seasoned chicken.",img:image("photo-1626700051175-6818013e1d4f")},
+{id:39,name:"Crispy Chicken Roll",cat:"Fast Food",price:650,desc:"A crunchy chicken roll with fresh sauce.",img:image("photo-1626700051175-6818013e1d4f")},
+{id:40,name:"Loaded Fries",cat:"Fast Food",price:1100,desc:"Fries topped with cheese and chicken.",img:image("photo-1573080496219-bb080dd4f877")},
+
+{id:41,name:"Caesar Salad",cat:"Salads",price:950,desc:"Fresh lettuce with a creamy Caesar dressing.",img:image("photo-1512621776951-a57141f2eefd")},
+{id:42,name:"Greek Salad",cat:"Salads",price:1050,desc:"Fresh vegetables, olives and feta cheese.",img:image("photo-1540420773420-3366772f4999")},
+{id:43,name:"Chicken Salad",cat:"Salads",price:1250,desc:"Fresh salad topped with grilled chicken.",img:image("photo-1512621776951-a57141f2eefd")},
+{id:44,name:"Garden Salad",cat:"Salads",price:750,desc:"A fresh mix of seasonal vegetables.",img:image("photo-1540420773420-3366772f4999")},
+
+{id:45,name:"Onion Rings",cat:"Sides",price:450,desc:"Crispy golden onion rings.",img:image("photo-1639024471283-03518883512d")},
+{id:46,name:"Cheese Dip",cat:"Sides",price:300,desc:"Smooth and creamy cheese dip.",img:image("photo-1485963631004-f2f00b1d6606")},
+{id:47,name:"Coleslaw",cat:"Sides",price:350,desc:"Fresh creamy cabbage salad.",img:image("photo-1512621776951-a57141f2eefd")},
+{id:48,name:"Garlic Mayo Dip",cat:"Sides",price:250,desc:"A creamy garlic mayonnaise dip.",img:image("photo-1473093295043-cdd812d0e601")},
+
+{id:49,name:"Fresh Lemonade",cat:"Drinks",price:350,desc:"Refreshing fresh lemon drink.",img:image("photo-1513558161293-cdaf765edfd4")},
+{id:50,name:"Cold Coffee",cat:"Drinks",price:550,desc:"Chilled coffee with a creamy finish.",img:image("photo-1461023058943-07fcbe16d735")},
+{id:51,name:"Mint Margarita",cat:"Drinks",price:450,desc:"Cool mint and lemon refreshment.",img:image("photo-1513558161293-cdaf765edfd4")},
+{id:52,name:"Chocolate Shake",cat:"Drinks",price:650,desc:"Rich chocolate milkshake.",img:image("photo-1572490122747-3968b75cc699")},
+{id:53,name:"Fresh Orange Juice",cat:"Drinks",price:400,desc:"Freshly prepared orange juice.",img:image("photo-1600271886742-f049cd451bba")},
+
+{id:54,name:"Chocolate Cake",cat:"Desserts",price:750,desc:"Soft chocolate cake with rich frosting.",img:image("photo-1578985545062-69928b1d9587")},
+{id:55,name:"Cheesecake",cat:"Desserts",price:850,desc:"Smooth cheesecake with a biscuit base.",img:image("photo-1533134242443-d4fd215305ad")},
+{id:56,name:"Brownie",cat:"Desserts",price:500,desc:"Warm chocolate brownie.",img:image("photo-1606313564200-e75d5e30476c")},
+{id:57,name:"Ice Cream",cat:"Desserts",price:450,desc:"Creamy ice cream with your choice of flavour.",img:image("photo-1563805042-7684c019e1cb")},
+{id:58,name:"Gulab Jamun",cat:"Desserts",price:400,desc:"Traditional sweet dumplings in syrup.",img:image("photo-1666190094763-1c5f3d1c4b8c")}
+];
+
+const deals=[
+ {name:"Burger Combo",desc:"Classic burger, crispy fries and a refreshing drink.",price:1200,old:1550,img:image("photo-1568901346375-23c9450c58cd")},
+ {name:"Pizza Family Deal",desc:"A delicious pizza with a side of crispy fries.",price:2500,old:2950,img:image("photo-1513104890138-7c749659a591")},
+ {name:"Pasta Special",desc:"Creamy Alfredo pasta with a chilled coffee.",price:1750,old:2000,img:image("photo-1645112411341-6c4fd023714a")},
+ {name:"Starter Party Box",desc:"Cheese balls, wings and spring rolls together.",price:2100,old:2450,img:image("photo-1548340748-6d2b7d7da280")}
+];
+
+const categoryNames=["Starters","Chicken & Burgers","Pasta","Pizza","Main Course","Rice & Asian","Fast Food","Salads","Sides","Drinks","Desserts"];
+let activeCategory="All",budgetOnly=false;
+let cart=JSON.parse(localStorage.getItem("spiceCart")||"[]");
+let customFoods=JSON.parse(localStorage.getItem("spiceCustom")||"[]");
+let favourites=JSON.parse(localStorage.getItem("spiceFav")||"[]");
+let profile=JSON.parse(localStorage.getItem("spiceProfile")||"null");
+let orderCount=Number(localStorage.getItem("spiceOrders")||0);
+let activity=JSON.parse(localStorage.getItem("spiceActivity")||"[]");
+function recordActivity(message){
+ if(!profile)return;
+ activity.unshift({text:message,time:new Date().toLocaleString()});
+ activity=activity.slice(0,50);
+ localStorage.setItem("spiceActivity",JSON.stringify(activity));
+ renderAccount();
+}
+
+function money(n){return "Rs. "+Number(n).toLocaleString("en-PK")}
+function allFoods(){return [...foods,...customFoods]}
+function notify(message){
+ const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2200);
+}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("spiceDark",document.body.classList.contains("dark"))}
+if(localStorage.getItem("spiceDark")==="true")document.body.classList.add("dark");
+
+function renderDeals(){
+ document.getElementById("dealsGrid").innerHTML=deals.map((d,i)=>`
+ <article class="deal-card">
+ <img src="${d.img}" alt="${d.name}" onerror="this.src='${fallback}'">
+ <div class="deal-info"><div class="eyebrow">SPECIAL COMBO</div>
+ <h3>${d.name}</h3><p>${d.desc}</p>
+ <div class="deal-price">${money(d.price)} <span class="deal-old">${money(d.old)}</span></div>
+ <button class="btn" onclick="addDeal(${i})">ADD DEAL TO CART</button></div></article>`).join("");
+}
+function addDeal(i){
+ const d=deals[i],id="deal-"+i;
+ const existing=cart.find(x=>x.id===id);
+ if(existing)existing.qty++;
+ else cart.push({id,name:d.name,price:d.price,qty:1,img:d.img,deal:true});
+ saveCart();notify(d.name+" added at deal price!");
+}
+function renderCategories(){
+ document.getElementById("categories").innerHTML=["All",...categoryNames].map(c=>
+ `<button class="cat-btn ${activeCategory===c?'active':''}" onclick="selectCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function selectCategory(c){activeCategory=c;renderMenu()}
+function toggleBudget(){
+ budgetOnly=!budgetOnly;
+ document.getElementById("budgetButton").textContent=budgetOnly?"SHOW ALL PRICES":"SHOW UNDER RS. 1000";
+ document.getElementById("budgetBox").classList.toggle("active",budgetOnly);
+ renderMenu();
+}
+function cardHTML(f){
+ const safeId=String(f.id).replace(/'/g,"");
+ return `<article class="food-card">
+ <div class="food-img"><img src="${f.img||fallback}" alt="${f.name}" onerror="this.src='${fallback}'">
+ <button class="heart" onclick="toggleFavourite('${safeId}')">${favourites.includes(safeId)?"♥":"♡"}</button></div>
+ <div class="food-info"><h4>${f.name}</h4><p>${f.desc}</p>
+ <div class="food-bottom"><span class="food-price">${money(f.price)}</span>
+ <div class="food-buttons"><button class="small-btn" onclick="openDetail('${safeId}')">VIEW</button>
+ <button class="small-btn" onclick="addCart('${safeId}')">ADD +</button></div></div></div></article>`;
+}
+function renderMenu(){
+ renderCategories();
+ const term=document.getElementById("searchInput").value.toLowerCase();
+ let list=allFoods().filter(f=>
+ (activeCategory==="All"||f.cat===activeCategory)&&
+ (!budgetOnly||Number(f.price)<1000)&&
+ (f.name.toLowerCase().includes(term)||f.desc.toLowerCase().includes(term))
+ );
+ const groups=activeCategory==="All"?categoryNames:[activeCategory];
+ document.getElementById("categorySections").innerHTML=groups.map(cat=>{
+ const items=list.filter(f=>f.cat===cat);
+ if(!items.length)return "";
+ return `<div class="category-section"><div class="category-heading"><h3>${cat}</h3><span></span></div>
+ <div class="food-grid">${items.map(cardHTML).join("")}</div></div>`;
+ }).join("")||`<div class="empty">No dishes found. Try another search or reset your filters.</div>`;
+}
+function openDetail(id){
+ const f=allFoods().find(x=>String(x.id)===String(id));if(!f)return;
+ recordActivity("Viewed "+f.name);
+ document.getElementById("detailContent").innerHTML=`
+ <img src="${f.img||fallback}" alt="${f.name}" onerror="this.src='${fallback}'">
+ <div class="eyebrow">${f.cat}</div><h2>${f.name}</h2><p>${f.desc}</p>
+ <h3 style="color:var(--wine);margin:12px 0">${money(f.price)}</h3>
+ <button class="btn" onclick="addCart('${id}');closeModal('detailModal')">ADD TO CART</button>`;
+ document.getElementById("detailModal").classList.add("show");
+}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function addCart(id){
+ const f=allFoods().find(x=>String(x.id)===String(id));if(!f)return;
+ const found=cart.find(x=>String(x.id)===String(id));
+ if(found)found.qty++;else cart.push({...f,qty:1});
+ saveCart();recordActivity("Added "+f.name+" to cart");notify(f.name+" added to cart");
+}
+function saveCart(){localStorage.setItem("spiceCart",JSON.stringify(cart));renderCart()}
+function changeQty(id,change){
+ const item=cart.find(x=>String(x.id)===String(id));if(!item)return;
+ item.qty+=change;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+ saveCart();
+}
+function removeCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();notify("Item removed")}
+function clearCart(){cart=[];saveCart();notify("Cart cleared")}
+function renderCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`
+ <div class="cart-item"><img src="${x.img||fallback}" alt="${x.name}" onerror="this.src='${fallback}'">
+ <div style="flex:1"><h4>${x.name}</h4><p>${money(x.price)} ${x.deal?"· Special deal":""}</p>
+ <div class="qty"><button onclick="changeQty('${x.id}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${x.id}',1)">+</button>
+ <button onclick="removeCart('${x.id}')" style="width:auto;padding:0 8px">Delete</button></div></div>
+ <strong>${money(x.price*x.qty)}</strong></div>`).join(""):"<div class='empty'>Your cart is empty. Explore our menu and add something delicious!</div>";
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function checkout(){
+ if(!cart.length){notify("Your cart is empty!");return}
+ if(!profile){notify("Please login before placing your order.");openLogin();return}
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ orderCount++;localStorage.setItem("spiceOrders",orderCount);recordActivity("Placed an order");
+ const summary=cart.map(x=>`${x.name} x${x.qty} - ${money(x.price*x.qty)}`).join("\n");
+ const subject=encodeURIComponent("Restaurant order - The Spice Courtyard");
+ const body=encodeURIComponent(`Customer: ${profile.name}\nEmail: ${profile.email}\n\n${summary}\n\nTotal: ${money(total)}\n\nPlease confirm my order.`);
+ window.location.href=`mailto:hello@spicecourtyard.example?subject=${subject}&body=${body}`;
+ cart=[];saveCart();renderAccount();notify("Your email order draft is ready!");
+}
+function toggleFavourite(id){
+ id=String(id);
+ favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];
+ localStorage.setItem("spiceFav",JSON.stringify(favourites));
+ renderMenu();recordActivity((favourites.includes(id)?"Added ":"Removed ")+ (allFoods().find(f=>String(f.id)===id)?.name||"dish") + " "+(favourites.includes(id)?"to":"from")+" favourites");
+}
+function openLogin(){document.getElementById("loginModal").classList.add("show")}
+function login(){
+ const name=document.getElementById("loginName").value.trim();
+ const email=document.getElementById("loginEmail").value.trim();
+ if(!name||!email||!email.includes("@")){notify("Please enter a valid name and email.");return}
+ profile={name,email};localStorage.setItem("spiceProfile",JSON.stringify(profile));
+ closeModal("loginModal");recordActivity("Logged in to customer account");renderAccount();notify("Profile saved successfully!");
+}
+function logout(){recordActivity("Logged out of customer account");profile=null;localStorage.removeItem("spiceProfile");renderAccount();notify("You have logged out")}
+function renderAccount(){
+ const el=document.getElementById("accountContent");
+ if(!profile){
+  el.innerHTML=`<h3>Welcome to Your Account</h3><p style="color:var(--muted);font-size:12px;margin:8px 0">Please login to view your order history, favourite dishes and website activity.</p><button class="btn" style="margin-top:15px" onclick="openLogin()">LOGIN TO YOUR ACCOUNT</button>`;
+  return;
+ }
+ const favouriteFoods=favourites.map(id=>allFoods().find(f=>String(f.id)===String(id))).filter(Boolean);
+ el.innerHTML=`
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+  <div><div class="eyebrow">CUSTOMER PROFILE</div><h3 style="font:700 34px 'Cormorant Garamond',serif;margin:5px 0">${profile.name}</h3><p style="font-size:12px;color:var(--muted)">${profile.email}</p></div>
+  <button class="btn btn-outline" onclick="logout()">LOG OUT</button>
+ </div>
+ <div class="account-stats">
+  <div class="account-stat"><strong>${orderCount}</strong><span>PREVIOUS ORDERS</span></div>
+  <div class="account-stat"><strong>${favouriteFoods.length}</strong><span>FAVOURITE DISHES</span></div>
+  <div class="account-stat"><strong>${activity.length}</strong><span>ACCOUNT ACTIVITIES</span></div>
+ </div>
+ <div class="account-columns">
+  <div class="account-box"><h3>Favourite Dishes</h3>${favouriteFoods.length?favouriteFoods.map(f=>`<div class="activity-row"><span>${f.name}</span><strong>${money(f.price)}</strong></div>`).join(""):'<p style="color:var(--muted);font-size:12px">No favourite dishes saved yet.</p>'}</div>
+  <div class="account-box"><h3>Order Summary</h3><p style="font-size:12px;color:var(--muted);line-height:2">Previous orders: <strong>${orderCount}</strong><br>Saved favourites: <strong>${favouriteFoods.length}</strong></p><button class="btn btn-outline" style="margin-top:10px" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">VIEW YOUR CART</button></div>
+ </div>
+ <div class="account-box" id="activityPanel" style="margin-top:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>View Your Activity</h3><button class="btn btn-outline" onclick="document.getElementById('activityList').scrollIntoView({behavior:'smooth',block:'nearest'})">VIEW YOUR ACTIVITY</button></div>
+  <div id="activityList">${activity.length?activity.map(a=>`<div class="activity-row"><span>${a.text}</span><time>${a.time}</time></div>`).join(""):'<p style="color:var(--muted);font-size:12px">Your website activity will appear here as you explore the menu and use your account.</p>'}</div>
+ </div>`;
+}
+function addProduct(){
+ const name=document.getElementById("newName").value.trim();
+ const price=Number(document.getElementById("newPrice").value);
+ const img=document.getElementById("newImage").value.trim()||fallback;
+ if(!name||price<=0){notify("Enter a product name and valid price.");return}
+ customFoods.push({id:"custom-"+Date.now(),name,price,cat:"Custom Products",desc:"A special product added to our menu.",img});
+ localStorage.setItem("spiceCustom",JSON.stringify(customFoods));
+ document.getElementById("newName").value="";
+ document.getElementById("newPrice").value="";
+ document.getElementById("newImage").value="";
+ renderCustom();renderMenu();recordActivity("Added a custom menu product: "+name);notify("Product added!");
+}
+function renderCustom(){
+ document.getElementById("customProducts").innerHTML=customFoods.length?
+ "<h3>Your Added Products</h3>"+customFoods.map(f=>`
+ <div class="cart-item"><img src="${f.img}" alt="${f.name}" onerror="this.src='${fallback}'">
+ <div style="flex:1"><strong>${f.name}</strong><p>${money(f.price)}</p></div>
+ <button class="small-btn" onclick="deleteProduct('${f.id}')">DELETE</button></div>`).join("")
+ :"<p style='color:var(--muted);font-size:12px'>No custom products added yet.</p>";
+}
+function deleteProduct(id){
+ customFoods=customFoods.filter(x=>String(x.id)!==String(id));
+ localStorage.setItem("spiceCustom",JSON.stringify(customFoods));
+ renderCustom();renderMenu();recordActivity("Deleted a custom menu product");notify("Product deleted");
+}
+
+window.addEventListener("load",()=>{
+ renderDeals();renderMenu();renderCart();renderAccount();renderCustom();
+ setTimeout(()=>{document.getElementById("loader").style.opacity="0";
+ setTimeout(()=>document.getElementById("loader").style.display="none",500)},1200);
+});
+</script>
+</body>
+</html>
